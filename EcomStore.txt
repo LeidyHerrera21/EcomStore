@@ -1,0 +1,78 @@
+/*Pegar en PlanUML
+
+@startuml
+entity "CLIENTES" as clientes {
+  * cliente_id : NUMERO <<PK>>
+  --
+  nombre : VARCHAR2
+  apellido : VARCHAR2
+  correo : VARCHAR2 (UNICO)
+  telefono : VARCHAR2
+  direccion : VARCHAR2
+  fecha_registro : FECHA
+}
+
+entity "PRODUCTOS" as productos {
+  * producto_id : NUMERO <<PK>>
+  --
+  sku : VARCHAR2 (UNICO)
+  nombre : VARCHAR2
+  descripcion : VARCHAR2
+  precio_unitario : NUMERO
+  categoria : VARCHAR2
+}
+
+entity "INVENTARIO" as inventario {
+  * inventario_id : NUMERO <<PK>>
+  --
+  producto_id : NUMERO <<FK>>
+  cantidad_disponible : NUMERO
+  ubicacion_almacen : VARCHAR2
+  fecha_actualizacion : FECHA
+}
+
+entity "PEDIDOS" as pedidos {
+  * pedido_id : NUMERO <<PK>>
+  --
+  cliente_id : NUMERO <<FK>>
+  fecha_pedido : FECHA
+  estado_pedido : VARCHAR2
+  direccion_envio : VARCHAR2
+  total : NUMERO
+}
+
+entity "DETALLE_PEDIDO" as detalle {
+  * detalle_id : NUMERO <<PK>>
+  --
+  pedido_id : NUMERO <<FK>>
+  producto_id : NUMERO <<FK>>
+  cantidad : NUMERO
+  precio_unitario : NUMERO
+  subtotal : NUMERO (virtual)
+}
+
+entity "FACTURAS" as facturas {
+  * factura_id : NUMERO <<PK>>
+  --
+  pedido_id : NUMERO <<FK>>
+  fecha_factura : FECHA
+  monto_total : NUMERO
+  metodo_pago : VARCHAR2
+  estado_pago : VARCHAR2
+}
+
+entity "USUARIOS_SISTEMA" as usuarios {
+  * usuario_id : NUMERO <<PK>>
+  --
+  username : VARCHAR2 (UNICO)
+  hash_password : VARCHAR2
+  rol : VARCHAR2
+}
+
+clientes ||--o{ pedidos : "realiza"
+pedidos ||--o{ detalle : "contiene"
+productos ||--o{ detalle : "incluye"
+productos ||--o{ inventario : "tiene"
+pedidos ||--|| facturas : "genera"
+
+@enduml
